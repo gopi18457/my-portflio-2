@@ -1,0 +1,290 @@
+/* 1. Reset box model for all elements */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+@property --gradient-angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* 2. The card container */
+.skill-card {
+  background: black;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1.25rem 1rem;
+  width: 100%;               /* fills its grid column */
+  display: flex;
+  flex-direction: column;    /* stack children vertically */
+  align-items: center;       /* center everything horizontally */
+  gap: 10px;                 /* space between each child */
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: default;
+  font-family: 'Segoe UI', sans-serif;
+  will-change: transform;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  isolation: isolate;
+}
+
+/* 3. Lift card up on hover */
+.skill-card:hover{
+
+   transform: translateY(-10px) scale(1.03);
+
+   border-color: #38bdf8;
+
+   box-shadow:
+      0 15px 35px rgba(0,0,0,0.35),
+      0 0 20px rgba(56,189,248,0.25);
+}
+
+/* 4. Colored icon box */
+.skill-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;       /* rounded square, not a circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;           /* emoji size */
+}
+
+/* 5. Skill name text */
+.skill-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+/* 6. Badge base style — shared across all levels */
+.skill-level {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 99px;       /* full pill shape */
+}
+
+/* 7. Color variants for each level */
+.level-expert   { background: #dbeafe; color: #1e3a8a; }
+.level-advanced { background: #dcfce7; color: #14532d; }
+.level-mid      { background: #fef9c3; color: #713f12; }
+.level-beginner { background: #fee2e2; color: #7f1d1d; }
+
+/* 8. Progress bar background track */
+.skill-bar-bg {
+  width: 100%;
+  height: 5px;
+  background: #f3f4f6;
+  border-radius: 99px;
+  overflow: hidden;          /* clips the fill inside the track */
+}
+
+/* 9. Colored fill — width & color set via inline style in JSX */
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+/* 10. Percentage number */
+.skill-percent {
+  font-size: 15px;
+  color: #F5ECED;            /* light gray */
+}
+
+/* 11. Short description */
+.skill-desc {
+  font-size: 16px;
+  color: #fff;
+  text-align: center;
+  line-height: 1.5;
+}
+.left-card{
+
+  animation: leftSide linear;
+
+  animation-timeline: view();
+
+  animation-range: entry 0% cover 35%;
+}
+
+@keyframes leftSide {
+
+  from{
+    opacity:0;
+    transform:translateX(-120px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+.right-card{
+
+  animation: rightSide linear;
+
+  animation-timeline: view();
+
+  animation-range: entry 0% cover 35%;
+}
+@keyframes rightSide {
+
+  from{
+    opacity:0;
+    transform:translateX(120px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+
+}
+.skill-card::before,
+.skill-card::after{
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    padding: 3px;
+
+    background: conic-gradient(
+        from var(--gradient-angle),
+        #26F3D8,
+        #ACF053,
+        #F0CC53,
+        #EB53F0,
+        #26F3D8
+    );
+
+    animation: rotation 4s linear infinite;
+
+    z-index: -2;
+   /* Safari fallback */
+-webkit-mask:
+  linear-gradient(#fff 0 0) content-box,
+  linear-gradient(#fff 0 0);
+-webkit-mask-composite: destination-out;
+
+/* Standard — overrides on modern browsers */
+mask:
+  linear-gradient(#fff 0 0) content-box,
+  linear-gradient(#fff 0 0);
+mask-composite: exclude;
+}
+.skill-card::after{
+    filter: blur(25px);
+    opacity: 0,7;
+}
+
+@keyframes rotation{
+
+    0%{
+        --gradient-angle: 0deg;
+    }
+
+    100%{
+        --gradient-angle: 360deg;
+    }
+
+}
+/* =========================
+   TABLET
+========================= */
+@media screen and (max-width: 768px) {
+
+  .skill-card{
+    padding: 1rem;
+  }
+
+  .skill-icon{
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .skill-name{
+    font-size: 13px;
+  }
+
+  .skill-desc{
+    font-size: 14px;
+  }
+
+  .skill-percent{
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media screen and (max-width: 600px) {
+
+  .skill-card{
+    padding: 0.8rem;
+    gap: 8px;
+  }
+
+  .skill-icon{
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .skill-name{
+    font-size: 12px;
+  }
+
+  .skill-level{
+    font-size: 9px;
+    padding: 2px 8px;
+  }
+
+  .skill-desc{
+    font-size: 11px;
+  }
+
+  .skill-percent{
+    font-size: 11px;
+  }
+
+  .skill-card::after{
+    filter: blur(12px);
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+@media screen and (min-width: 320px) {
+
+  .skill-card{
+    padding: 0.7rem;
+  }
+
+  .skill-icon{
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .skill-name{
+    font-size: 11px;
+  }
+
+  .skill-desc{
+    font-size: 10px;
+  }
+}
